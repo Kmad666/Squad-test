@@ -671,7 +671,7 @@ LOW: no shadows or bloom, 3D drawn at 70% resolution. For weaker machines; remem
 A late-90s console look, on top of HIGH or LOW: chunky low-poly soldiers with flat colours and slightly wobbly vertices, chunky screen pixels and 15-bit dithered colour. The HD soldiers come back when you switch it off. Remembered in your browser.
 
 {h}DESKTOP BUILD{/h}
-The downloadable Windows / Linux version (see the README) runs the full renderer: mist that lamps and weapon lights throw real beams through at night, weapon lights that cast shadows, ambient occlusion, and every man's light on even on LOW. The HUD shows {h}DESKTOP{/h}. On a weak graphics chip use the {h}SquadTest-LowEnd{/h} launcher: the browser's lighter renderer.
+The downloadable Windows / Linux version (see the README) runs the full renderer on Vulkan, tuned for a mid-range card like a Radeon RX 5600 XT: fullscreen at your monitor's resolution and refresh rate ({h}F11{/h} or {h}Alt+Enter{/h} for a window), 4x MSAA, soft shadows, ambient occlusion, mist that lamps and weapon lights throw real beams through at night, and every man's light on even on LOW. The HUD shows {h}DESKTOP{/h}. On a weak graphics chip use the {h}SquadTest-LowEnd{/h} launcher: the browser's lighter renderer.
 
 {h}WEAPON LIGHTS  ({k}L{/k}){/h}
 A white light under every man's barrel, pointing wherever his rifle points: the ground ahead at low ready, the target when he shoulders it. On by default on night maps. On LOW graphics only every third man's light is on (each light costs the graphics card a pass).

@@ -1,17 +1,25 @@
 SQUAD TEST - desktop build
 
-Windows: run SquadTest.exe. Windows may warn that the app is from an unknown
-publisher (it isn't code-signed): click "More info", then "Run anyway".
+Windows: unzip the whole folder, run SquadTest.exe. Windows may warn that the
+app is from an unknown publisher (it isn't code-signed): click "More info",
+then "Run anyway".
 Linux: run ./SquadTest.x86_64
 
-The desktop build uses the full renderer (Vulkan, or Direct3D 12 on Windows):
-volumetric mist so lamps and weapon lights throw visible beams at night,
-shadow-casting weapon lights, ambient occlusion, every man's light on even on
-LOW graphics. HUD shows "DESKTOP" when it's active.
+Tuned for a mid-range graphics card (target: Radeon RX 5600 XT, 16 GB RAM):
+  - Full renderer on Vulkan (AMD's most mature driver path for this card).
+  - Starts in fullscreen at your monitor's resolution, vsynced to its refresh
+    rate. F11 or Alt+Enter switches to a window (remembered).
+  - HIGH graphics: 4x MSAA, soft shadows, high-quality ambient occlusion,
+    volumetric mist that lamps and lights throw beams through at night.
+  - F2 in game switches HIGH / LOW graphics. The HUD shows DESKTOP when the
+    full renderer is running.
 
 Weak or integrated graphics? Use SquadTest-LowEnd (.bat on Windows, .sh on
-Linux): it runs the same game on the lighter browser renderer. G in game
-still switches HIGH / LOW graphics.
+Linux): the same game on the browser's lighter renderer.
 
-Settings (graphics, reticle, last map) are saved per user, separately from
-the browser version.
+AMD tip: keep Radeon Software (Adrenalin) up to date; old drivers are the
+usual cause of a Vulkan game failing to start. If it still won't start, use
+SquadTest-LowEnd.
+
+Settings (graphics, reticle, last map, fullscreen) are saved per user,
+separately from the browser version.

@@ -11,12 +11,16 @@ or integrated GPU use `SquadTest-LowEnd.bat` / `.sh`, which runs the browser's l
 
 ### Browser vs desktop
 The browser build is WebGL 2 (Godot's Compatibility renderer, single-threaded). The desktop build uses Forward+
-(Vulkan, or Direct3D 12 on Windows), set per platform in `project.godot`. What the desktop adds, all switched on in
+on Vulkan (forced on Windows too, in `project.godot`: AMD's Vulkan driver is the more mature path on cards like the
+RX 5600 XT the desktop build is tuned for). What the desktop adds, all switched on in
 code when the renderer allows it (`Atmosphere.rich`):
 - volumetric mist at night: street lamps and weapon lights throw visible beams (replacing the fake light cones)
 - shadow-casting weapon lights on HIGH (soldier bodies are on render layer 2 so a man's own rifle doesn't block
   his light), ambient occlusion
 - clustered lighting: every man's weapon light stays on even on LOW (the browser draws each light in its own pass)
+- `scripts/desktop.gd` (autoload, exported desktop builds only): borderless fullscreen at the monitor's resolution,
+  vsync, F11 / Alt+Enter for a window (remembered); on HIGH 4x MSAA, medium soft shadows, a 4096 shadow atlas and
+  high-quality SSAO
 The look is kept the same: hand-picked colours in the custom shaders are display (sRGB) colours, which the
 Compatibility renderer uses as-is; on Forward+ they're converted to linear (`to_lin()` in each spatial shader), and
 sky reflections are off. CI builds both desktop versions after the tests and the web deploy, into the

@@ -195,7 +195,7 @@ func _apply_quality() -> void:
 	atmosphere.set_low_quality(low_quality)
 	load("res://scripts/soldier_model.gd").set_low_quality(low_quality)
 	var vp := get_viewport()
-	vp.msaa_3d = Viewport.MSAA_DISABLED if low_quality else Viewport.MSAA_2X
+	vp.msaa_3d = Viewport.MSAA_DISABLED if low_quality else load("res://scripts/desktop.gd").msaa_high()
 	vp.scaling_3d_scale = 0.7 if low_quality else 1.0
 	postfx.set_cheap(low_quality)
 	postfx.set_retro(retro)

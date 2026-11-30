@@ -97,4 +97,4 @@ jobs:
           gh release create desktop-latest dist/SquadTest-Windows.zip dist/SquadTest-Linux.zip \
             -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "Desktop build (latest)" \
-            --notes "Built from ${GITHUB_SHA::7}. Windows: unzip, run SquadTest.exe (unsigned: More info -> Run anyway). Weak GPU: SquadTest-LowEnd.bat. Linux: SquadTest.x86_64 / SquadTest-LowEnd.sh."
+            --notes "Built from ${GITHUB_SHA::7}. Windows: unzip, run SquadTest.exe (unsigned: More info -> Run anyway). Tuned for mid-range cards (RX 5600 XT class): Vulkan, fullscreen (F11 for a window), 4x MSAA. Weak GPU: SquadTest-LowEnd.bat. Linux: SquadTest.x86_64 / SquadTest-LowEnd.sh."
